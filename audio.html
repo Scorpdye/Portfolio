@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scorpdye — Musique &amp; Paroles Synchronisées</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-word">SCORPDYE<span class="brand-dot">.</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle">MENU</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#lighting-lab">Lighting Slider</a></li>
+        <li><a href="projets.html">Tous les Projets</a></li>
+        <li><a href="audio.html" class="active">Musique</a></li>
+        <li><a href="index.html#profil">Profil</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section style="padding-top: calc(var(--nav-height) + 56px);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="hud-tag">SIDE PROJECT PERSO // MUSIQUE &amp; ÉCRITURE</span>
+          <h1 class="section-title">Musique &amp; <span>Paroles</span></h1>
+        </div>
+        <p class="section-subtitle">
+          Mes créations musicales personnelles sur mon temps libre : paroles écrites par mes soins et compositions générées par IA, synchronisées ligne par ligne.
+        </p>
+      </div>
+
+      <div class="audio-lab-box" style="min-height: 520px;">
+        <div class="audio-sidebar">
+          <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">MORCEAUX PERSO</span>
+          <div id="audio-track-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+          <div style="margin-top:auto; padding:14px; font-size:0.8rem; color:var(--text-secondary);">
+          </div>
+        </div>
+
+        <div class="audio-stage">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div>
+                <span class="mono" style="font-size:0.72rem; color:var(--accent-red);">LECTURE SYNCHRONISÉE</span>
+                <h2 id="current-track-title" style="font-size:1.9rem;">Cendres &amp; Chrome</h2>
+              </div>
+              <div class="visualizer-bars" id="audio-visualizer"></div>
+            </div>
+            <p id="current-track-story" style="color:var(--text-secondary); font-size:0.92rem; margin-top:8px;"></p>
+          </div>
+
+          <div class="lyrics-viewport" id="lyrics-viewport" style="height: 300px;"></div>
+
+          <div class="player-controls">
+            <div class="progress-wrap">
+              <span id="audio-time-current">00:00</span>
+              <div class="progress-bar" id="audio-progress-bar">
+                <div class="progress-fill" id="audio-progress-fill"></div>
+              </div>
+              <span id="audio-time-total">02:55</span>
+            </div>
+            <div class="transport-buttons">
+              <button class="btn btn-primary" id="audio-play-btn">▶ LECTURE</button>
+              <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">
+                Cliquez sur une ligne des paroles pour synchroniser la lecture
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="index.html" class="brand" style="font-size:1.35rem;">
+        <span class="brand-mark"></span>
+        <span class="brand-word">SCORPDYE<span class="brand-dot">.</span></span>
+      </a>
+      <a href="index.html" class="btn btn-outline btn-sm">← Retour à l'accueil</a>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

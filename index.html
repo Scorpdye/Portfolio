@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scorpdye — Technical Artist | Shaders, VFX, Lighting & 3D Temps Réel</title>
+  <meta name="description" content="Portfolio de Scorpdye, Technical Artist spécialisé en Shaders, VFX Graph, Lighting HDRP, Optimisation temps réel Unity 6 et Modélisation 3D Hard-Surface.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark"></span>
+                <span class="brand-word">SCORPDYE<span class="brand-dot">.</span></span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle">MENU</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="#featured">Sélection</a></li>
+                <li><a href="#lighting-lab">Lighting Slider</a></li>
+                <li><a href="projets.html">Tous les Projets</a></li>
+                <li><a href="audio.html">Musique</a></li>
+                <li><a href="#profil">Profil</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-bg-grid"></div>
+        <video class="hero-video-bg" autoplay muted loop playsinline>
+            <source src="assets/videos/demo-reel-bg.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-grid">
+            <div>
+                <div class="hud-tag">UNITY 6 HDRP &amp; REAL-TIME PIPELINE</div>
+                <h1 class="hero-title">SCORPDYE</h1>
+                <div class="hero-subtitle-role">TECHNICAL ARTIST</div>
+
+                <div class="hero-role">
+                    <span>SHADERS &amp; VFX</span>
+                    <span class="sep">//</span>
+                    <span>LIGHTING</span>
+                    <span class="sep">//</span>
+                    <span>3D HARD-SURFACE</span>
+                    <span class="sep">//</span>
+                    <span>OPTIMISATION</span>
+                </div>
+
+                <p class="hero-desc">
+                    Le pont opérationnel entre direction artistique et contraintes moteur. Je conçois des shaders custom, des VFX temps réel, des éclairages cinématographiques et des pipelines optimisés — en m'adaptant à chaque défi de production.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#featured" class="btn btn-primary">Explorer mes travaux</a>
+                    <a href="#lighting-lab" class="btn btn-outline">Tester le Slider Lighting</a>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE 3D VIEWER PANEL -->
+            <div class="hero-3d-panel">
+                <div class="viewer-header">
+                    <div class="viewer-status">
+                        <span class="status-dot"></span>
+                        <span>REAL-TIME 3D INSPECTOR</span>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="viewer-btn active" id="btn-model-mech">L'Attrapeur</button>
+                        <button class="viewer-btn" id="btn-model-weapon">Beretta 92X</button>
+                    </div>
+                </div>
+                <div class="viewer-canvas-wrap" id="hero-3d-canvas" title="Cliquer-glisser pour tourner, molette pour zoomer"></div>
+                <div class="viewer-controls">
+                    <span class="mono" style="font-size:0.68rem; color:var(--text-muted);">DRAG: ROTATE | SCROLL: ZOOM</span>
+                    <div style="display:flex; gap:6px;">
+                        <button class="viewer-btn" id="btn-3d-wire">Wireframe</button>
+                        <button class="viewer-btn active" id="btn-3d-rot">Auto-Spin</button>
+                        <button class="viewer-btn" id="btn-3d-reset">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FEATURED PROJECTS -->
+    <section id="featured">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="hud-tag">01 // PRODUCTION &amp; R&amp;D</span>
+                    <h2 class="section-title">Travaux <span>Majeurs</span></h2>
+                </div>
+                <p class="section-subtitle">
+                    Sélection de systèmes techniques, shaders, optimisations moteur et modèles 3D conçus pour le temps réel. Cliquez sur <strong>Breakdown</strong> pour voir l'architecture technique.
+                </p>
+            </div>
+
+            <div class="projects-grid" id="projects-grid" data-featured-only="true"></div>
+
+            <div style="margin-top: 40px; text-align: center;">
+                <a href="projets.html" class="btn btn-primary">Voir le catalogue complet (10 projets) →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VFX & SHADERS SHOWCASE -->
+    <section id="vfx-lab" class="bg-alt">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="hud-tag">02 // REAL-TIME VFX &amp; SHADERS</span>
+                    <h2 class="section-title">VFX &amp; <span>Shaders Lab</span></h2>
+                </div>
+                <p class="section-subtitle">
+                    Aperçu en mouvement de mes effets visuels et shaders Unity 6 HDRP. Ouvrez un VFX dans un onglet dédié pour explorer toutes ses étapes de fabrication jusqu'au rendu final.
+                </p>
+            </div>
+
+            <div class="projects-grid" id="vfx-showcase-grid"></div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE LIGHTING & SHADER SLIDER -->
+    <section id="lighting-lab" class="bg-alt">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="hud-tag">02 // INTERACTIVE VIEWPORT</span>
+                    <h2 class="section-title">Lighting &amp; Shaders <span>Avant / Après</span></h2>
+                </div>
+                <p class="section-subtitle">
+                    Faites glisser le curseur rouge sur l'image pour comparer la scène brute et le rendu final sous Unity 6 HDRP.
+                </p>
+            </div>
+
+            <div class="comparison-layout">
+                <div class="scene-selector" id="scene-selector"></div>
+
+                <div class="ba-container">
+                    <div class="ba-viewport" id="ba-viewport">
+                        <div class="ba-layer ba-before-layer" id="ba-before-layer"></div>
+                        <div class="ba-layer ba-after-layer" id="ba-after-layer"></div>
+                        <div class="ba-divider" id="ba-divider">
+                            <div class="ba-handle">⇄</div>
+                        </div>
+                    </div>
+                    <div class="ba-info-bar">
+                        <p id="ba-desc" style="color:var(--text-secondary); font-size:0.9rem; max-width:620px;"></p>
+                        <div class="ba-stats" id="ba-stats"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAL MUSIC SIDE-PROJECTS PREVIEW -->
+    <section id="audio-preview">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="hud-tag">03 // SIDE PROJECT PERSO</span>
+                    <h2 class="section-title">Musique &amp; <span>Paroles Perso</span></h2>
+                </div>
+                <p class="section-subtitle">
+                    En dehors du jeu vidéo, j'écris mes propres textes et je compose des morceaux avec l'aide de l'IA. Un espace créatif personnel avec paroles synchronisées en temps réel.
+                </p>
+            </div>
+
+            <div class="audio-lab-box">
+                <div class="audio-sidebar">
+                    <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">PLAYLIST // PROJETS PERSO</span>
+                    <div id="audio-track-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+                    <a href="audio.html" class="btn btn-outline btn-sm" style="margin-top:auto;">Voir tous mes morceaux →</a>
+                </div>
+
+                <div class="audio-stage">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <div>
+                                <span class="mono" style="font-size:0.72rem; color:var(--accent-red);">ÉCRITURE PERSO &amp; COMPO IA</span>
+                                <h3 id="current-track-title" style="font-size:1.6rem;">Cendres &amp; Chrome</h3>
+                            </div>
+                            <div class="visualizer-bars" id="audio-visualizer"></div>
+                        </div>
+                        <p id="current-track-story" style="color:var(--text-secondary); font-size:0.88rem; margin-top:6px;"></p>
+                    </div>
+
+                    <div class="lyrics-viewport" id="lyrics-viewport" title="Cliquez sur une ligne pour avancer directement à ce passage"></div>
+
+                    <div class="player-controls">
+                        <div class="progress-wrap">
+                            <span id="audio-time-current">00:00</span>
+                            <div class="progress-bar" id="audio-progress-bar">
+                                <div class="progress-fill" id="audio-progress-fill"></div>
+                            </div>
+                            <span id="audio-time-total">02:55</span>
+                        </div>
+                        <div class="transport-buttons">
+                            <button class="btn btn-primary btn-sm" id="audio-play-btn">▶ LECTURE</button>
+                            <button class="btn btn-outline btn-sm" id="audio-restart-btn">↺ Recommencer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFIL & STACK TECHNIQUE -->
+    <section id="profil" class="bg-alt">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="hud-tag">04 // PROFIL &amp; MINDSET</span>
+                    <h2 class="section-title">À propos de <span>Scorpdye</span></h2>
+                </div>
+                <p class="section-subtitle">
+                    Polyvalent, orienté solution et habitué aux contraintes de production en équipe.
+                </p>
+            </div>
+
+            <div class="profile-grid">
+                <div class="profile-card">
+                    <h3 style="font-size:1.5rem; margin-bottom:14px;">Mon approche Technical Art</h3>
+                    <p style="color:var(--text-secondary); margin-bottom:16px;">
+                        Mon rôle consiste à faire en sorte que le jeu tourne et reste visuellement percutant, quoi qu'il arrive en production. Qu'il s'agisse de migrer un projet complet d'<strong>URP vers HDRP</strong>, de sauver le framerate d'une scène lourde ou de créer des outils simples pour les Game Designers, je m'adapte rapidement : ajuster, optimiser ou pivoter quand le projet l'exige.
+                    </p>
+                    <p style="color:var(--text-secondary); margin-bottom:24px;">
+                        Sur mon temps libre, je développe également des projets créatifs personnels autour de l'écriture et de la composition musicale assistée par IA.
+                    </p>
+
+                    <h4 style="font-size:1.1rem; margin-bottom:14px; color:var(--accent-red);">Parcours &amp; Expérience</h4>
+                    <div class="timeline-item">
+                        <span class="timeline-date">2025 — 2026 // PROJET EN ÉQUIPE</span>
+                        <h4 style="font-size:1.05rem;">Technical Artist &amp; 3D Real Time Artist — The IVth Law</h4>
+                        <p style="font-size:0.88rem; color:var(--text-secondary);">Création de VFX/Shaders Unity 6 HDRP (World Scan, Air Drop, Nade Electric), lighting complet des zones, modélisation hard-surface (L'Attrapeur) et optimisation FPS (9.8 → 42.8 FPS).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">2024 — 2025 // FORMATION &amp; PRODUCTION</span>
+                        <h4 style="font-size:1.05rem;">3D Real Time Artist — CREASUP</h4>
+                        <p style="font-size:0.88rem; color:var(--text-secondary);">Pipeline complet High/Low Poly, baking, surfacing PBR, intégration Unity 6, gestion de projet (Trello/Miro) et travail collaboratif (FreeFileSync).</p>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <h3 style="font-size:1.5rem; margin-bottom:18px;">Arsenal Technique</h3>
+
+                    <div class="skill-group">
+                        <div class="skill-group-title">Moteur Temps Réel &amp; Rendering</div>
+                        <div class="skill-pills">
+                            <span class="skill-pill">Unity 6 (HDRP / URP)</span>
+                            <span class="skill-pill">Shader Graph &amp; Amplify</span>
+                            <span class="skill-pill">VFX Graph</span>
+                            <span class="skill-pill">Custom Pass Volume</span>
+                            <span class="skill-pill">C# Tooling &amp; FSM</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-group-title">Optimisation &amp; Profiling</div>
+                        <div class="skill-pills">
+                            <span class="skill-pill">Unity Profiler &amp; Memory</span>
+                            <span class="skill-pill">LODs &amp; Occlusion Culling</span>
+                            <span class="skill-pill">BatchRendererGroup / SRP</span>
+                            <span class="skill-pill">Shadow Casters Tuning</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-group-title">3D, Surfacing &amp; Pipeline</div>
+                        <div class="skill-pills">
+                            <span class="skill-pill">Blender</span>
+                            <span class="skill-pill">3ds Max</span>
+                            <span class="skill-pill">ZBrush</span>
+                            <span class="skill-pill">Substance Painter</span>
+                            <span class="skill-pill">Photoshop</span>
+                            <span class="skill-pill">Trello / Miro / FreeFileSync</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <a href="index.html" class="brand" style="font-size:1.35rem;">
+                    <span class="brand-mark"></span>
+                    <span class="brand-word">SCORPDYE<span class="brand-dot">.</span></span>
+                </a>
+                <p class="mono" style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">
+                    Technical Artist • 3D Real Time • Shaders &amp; VFX
+                </p>
+            </div>
+
+            <div class="footer-links-placeholder">
+                <span class="social-slot">[ArtStation — Bientôt]</span>
+                <span class="social-slot">[LinkedIn — Bientôt]</span>
+                <span class="social-slot">[Contact Mail — Bientôt]</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TECHNICAL BREAKDOWN MODAL -->
+    <div class="modal-backdrop" id="project-modal">
+        <div class="modal-box">
+            <button class="modal-close" id="modal-close">✕</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/viewer3d.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
