@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MAIN CONTROLLER — SCORPDYE PORTFOLIO (AVEC NAVIGATION SANS COUPURE AUDIO)
+   MAIN CONTROLLER — SCORPDYE PORTFOLIO (NAVIGATION SPA BLINDÉE)
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -19,42 +19,47 @@ function initPageComponents() {
     initLightingComparison();
     initModal();
 
-    if (document.getElementById('hero-3d-canvas') && typeof Scorpdye3DViewer !== 'undefined') {
-        const viewer = new Scorpdye3DViewer('hero-3d-canvas');
+    // Isolé dans un try/catch pour ne jamais bloquer la navigation audio
+    try {
+        if (document.getElementById('hero-3d-canvas') && typeof Scorpdye3DViewer !== 'undefined') {
+            const viewer = new Scorpdye3DViewer('hero-3d-canvas');
 
-        const btnWire = document.getElementById('btn-3d-wire');
-        const btnRot = document.getElementById('btn-3d-rot');
-        const btnReset = document.getElementById('btn-3d-reset');
-        const btnMech = document.getElementById('btn-model-mech');
-        const btnWeapon = document.getElementById('btn-model-weapon');
+            const btnWire = document.getElementById('btn-3d-wire');
+            const btnRot = document.getElementById('btn-3d-rot');
+            const btnReset = document.getElementById('btn-3d-reset');
+            const btnMech = document.getElementById('btn-model-mech');
+            const btnWeapon = document.getElementById('btn-model-weapon');
 
-        if (btnWire) {
-            btnWire.addEventListener('click', () => {
-                const active = viewer.toggleWireframe();
-                btnWire.classList.toggle('active', active);
-            });
+            if (btnWire) {
+                btnWire.addEventListener('click', () => {
+                    const active = viewer.toggleWireframe();
+                    btnWire.classList.toggle('active', active);
+                });
+            }
+            if (btnRot) {
+                btnRot.addEventListener('click', () => {
+                    const active = viewer.toggleRotate();
+                    btnRot.classList.toggle('active', active);
+                });
+            }
+            if (btnReset) {
+                btnReset.addEventListener('click', () => viewer.resetCamera());
+            }
+            if (btnMech && btnWeapon) {
+                btnMech.addEventListener('click', () => {
+                    viewer.buildProceduralMech();
+                    btnMech.classList.add('active');
+                    btnWeapon.classList.remove('active');
+                });
+                btnWeapon.addEventListener('click', () => {
+                    viewer.buildProceduralWeapon();
+                    btnWeapon.classList.add('active');
+                    btnMech.classList.remove('active');
+                });
+            }
         }
-        if (btnRot) {
-            btnRot.addEventListener('click', () => {
-                const active = viewer.toggleRotate();
-                btnRot.classList.toggle('active', active);
-            });
-        }
-        if (btnReset) {
-            btnReset.addEventListener('click', () => viewer.resetCamera());
-        }
-        if (btnMech && btnWeapon) {
-            btnMech.addEventListener('click', () => {
-                viewer.buildProceduralMech();
-                btnMech.classList.add('active');
-                btnWeapon.classList.remove('active');
-            });
-            btnWeapon.addEventListener('click', () => {
-                viewer.buildProceduralWeapon();
-                btnWeapon.classList.add('active');
-                btnMech.classList.remove('active');
-            });
-        }
+    } catch (e) {
+        console.warn('3D Viewer non initialisé :', e);
     }
 
     if (window.scorpdyeAudio) {
@@ -69,23 +74,29 @@ function initSeamlessNavigation() {
     if (window._spaNavBound) return;
     window._spaNavBound = true;
 
-    async function navigateTo(url, pushHistory = true) {
-        try {
-            const targetUrl = new URL(url, window.location.href);
+    // Normalise les chemins (/Portfolio/ et /Portfolio/index.html = même page)
+    function normalizePath(pathname) {
+        return pathname.replace(/\/index\.html$/i, '/');
+    }
 
-            // Si c'est juste une ancre sur la page déjà affichée
-            if (targetUrl.pathname === window.location.pathname && targetUrl.hash) {
+    async function navigateTo(url, pushHistory = true) {
+        const targetUrl = new URL(url, window.location.href);
+
+        // Si on reste sur la même page (ex: index.html -> index.html#profil ou #featured)
+        if (normalizePath(targetUrl.pathname) === normalizePath(window.location.pathname)) {
+            if (pushHistory) history.pushState(null, '', targetUrl.href);
+            if (targetUrl.hash) {
                 const el = document.querySelector(targetUrl.hash);
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
-                if (pushHistory) history.pushState(null, '', targetUrl.href);
-                return;
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+            return;
+        }
 
-            const res = await fetch(targetUrl.href);
-            if (!res.ok) {
-                window.location.href = targetUrl.href;
-                return;
-            }
+        try {
+            const res = await fetch(targetUrl.href, { cache: 'no-cache' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
 
             const html = await res.text();
             const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -117,7 +128,8 @@ function initSeamlessNavigation() {
                 window.scrollTo(0, 0);
             }
         } catch (err) {
-            window.location.href = url;
+            console.error('Fallback navigation classique :', err);
+            window.location.href = targetUrl.href;
         }
     }
 

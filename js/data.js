@@ -410,7 +410,6 @@ const PORTFOLIO_DATA = {
 [02:24.90]I gave you my truth, every piece of my life
 [02:28.18]Now the silence is louder than anything you say
 [02:33.42]Judge, jury, executioner — you threw me away.
-[02:36.44][Chorus - Maximum intensity, raw screaming/singing]
 [02:39.46]Out on the balcony, minus four degrees
 [02:44.82]Smoke in my lungs, bleeding out on my knees
 [02:47.44]Two hours crying in the freezing snow
@@ -465,7 +464,6 @@ const PORTFOLIO_DATA = {
 [02:33.99]Giving everything I had and getting nothing back
 [02:38.19]I gave you my soul, you gave me a ghost
 [02:42.49]The ones you protect hurt the deepest the most.
-[02:47.62][Verse 3 - Darker, paranoid, restless cadence]
 [02:58.12]Alone in the quiet, my mind starts to spin
 [03:02.36]Imagining whispers behind screens closing in
 [03:11.04]What did they twist? What did they say?
