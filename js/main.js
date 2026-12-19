@@ -1,8 +1,17 @@
 /* ==========================================================================
-   MAIN CONTROLLER — SCORPDYE PORTFOLIO
+   MAIN CONTROLLER — SCORPDYE PORTFOLIO (AVEC NAVIGATION SANS COUPURE AUDIO)
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+    if (typeof ScorpdyeAudioLab !== 'undefined' && !window.scorpdyeAudio) {
+        window.scorpdyeAudio = new ScorpdyeAudioLab();
+    }
+
+    initPageComponents();
+    initSeamlessNavigation();
+});
+
+function initPageComponents() {
     initMobileNav();
     initProjectsSection();
     initVfxShowcase();
@@ -10,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initLightingComparison();
     initModal();
 
-    if (document.getElementById('hero-3d-canvas')) {
+    if (document.getElementById('hero-3d-canvas') && typeof Scorpdye3DViewer !== 'undefined') {
         const viewer = new Scorpdye3DViewer('hero-3d-canvas');
 
         const btnWire = document.getElementById('btn-3d-wire');
@@ -48,10 +57,88 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    if (document.getElementById('audio-track-list')) {
-        new ScorpdyeAudioLab();
+    if (window.scorpdyeAudio) {
+        window.scorpdyeAudio.bindPageDOM();
     }
-});
+}
+
+/* ==========================================================================
+   NAVIGATION FLUIDE SANS RECHARGEMENT DE PAGE (0ms DE COUPURE AUDIO)
+   ========================================================================== */
+function initSeamlessNavigation() {
+    if (window._spaNavBound) return;
+    window._spaNavBound = true;
+
+    async function navigateTo(url, pushHistory = true) {
+        try {
+            const targetUrl = new URL(url, window.location.href);
+
+            // Si c'est juste une ancre sur la page déjà affichée
+            if (targetUrl.pathname === window.location.pathname && targetUrl.hash) {
+                const el = document.querySelector(targetUrl.hash);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                if (pushHistory) history.pushState(null, '', targetUrl.href);
+                return;
+            }
+
+            const res = await fetch(targetUrl.href);
+            if (!res.ok) {
+                window.location.href = targetUrl.href;
+                return;
+            }
+
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+
+            // Sauvegarde le mini-lecteur flottant avant de remplacer le body
+            const dock = document.getElementById('scorpdye-mini-player');
+
+            document.title = doc.title;
+            document.body.innerHTML = doc.body.innerHTML;
+
+            if (dock) {
+                document.body.appendChild(dock);
+            }
+
+            if (pushHistory) {
+                history.pushState(null, '', targetUrl.href);
+            }
+
+            initPageComponents();
+
+            if (targetUrl.hash) {
+                const anchor = document.querySelector(targetUrl.hash);
+                if (anchor) {
+                    anchor.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    window.scrollTo(0, 0);
+                }
+            } else {
+                window.scrollTo(0, 0);
+            }
+        } catch (err) {
+            window.location.href = url;
+        }
+    }
+
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a');
+        if (!link) return;
+
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('mailto:') || href.startsWith('tel:') || link.target === '_blank') return;
+
+        const url = new URL(href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+
+        e.preventDefault();
+        navigateTo(url.href, true);
+    });
+
+    window.addEventListener('popstate', () => {
+        navigateTo(window.location.href, false);
+    });
+}
 
 function initMobileNav() {
     const toggle = document.getElementById('nav-toggle');
@@ -122,9 +209,6 @@ function initProjectsSection() {
     });
 }
 
-/* ==========================================================================
-   VFX SHOWCASE (ACCUEIL) & PAGE DÉDIÉE AUX ÉTAPES (VFX.HTML)
-   ========================================================================== */
 function initVfxShowcase() {
     const grid = document.getElementById('vfx-showcase-grid');
     if (!grid || !PORTFOLIO_DATA.vfxShowcase) return;
@@ -153,8 +237,8 @@ function initVfxShowcase() {
           <p class="project-summary">${vfx.summary}</p>
           <div class="project-footer">
             <span class="mono" style="font-size:0.72rem; color:var(--accent-red);">${vfx.steps.length} étapes détaillées</span>
-            <a href="vfx.html?id=${vfx.id}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-              Voir les étapes ↗
+            <a href="vfx.html?id=${vfx.id}" class="btn btn-primary btn-sm">
+              Voir les étapes →
             </a>
           </div>
         </div>
@@ -210,7 +294,6 @@ function initVfxDetailPage() {
     `).join('');
 }
 
-/* Interactive Before / After Lighting Slider */
 function initLightingComparison() {
     const selectorEl = document.getElementById('scene-selector');
     const viewport = document.getElementById('ba-viewport');
@@ -246,7 +329,6 @@ function initLightingComparison() {
             tab.addEventListener('click', () => loadScene(parseInt(tab.dataset.idx, 10)));
         });
 
-        // Image + légende flottante par-dessus l'image (z-index 4)
         beforeLayer.innerHTML = `
       <span class="ba-label ba-label-before">BEFORE</span>
       <img src="${s.beforeImg}" alt="Before ${s.title}" draggable="false" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -291,7 +373,6 @@ function initLightingComparison() {
         updateSliderPosition(pct);
     };
 
-    // Bloquer totalement le drag & drop natif du navigateur
     viewport.addEventListener('dragstart', (e) => e.preventDefault());
 
     viewport.addEventListener('pointerdown', (e) => {

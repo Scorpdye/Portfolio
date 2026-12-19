@@ -1254,4 +1254,102 @@ footer {
     .nav-toggle {
         display: block;
     }
+    /* ==========================================================================
+   MINI-LECTEUR FLOTTANT PERSISTANT (BAS GAUCHE)
+   ========================================================================== */
+    .floating-audio-dock {
+        position: fixed;
+        bottom: 22px;
+        left: 22px;
+        z-index: 1500;
+        width: 310px;
+        background: rgba(18, 18, 22, 0.94);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border-accent);
+        border-left: 4px solid var(--accent-red);
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+        transform: translateY(140%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+    }
+
+        .floating-audio-dock.visible {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+    .fad-pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent-red);
+        box-shadow: 0 0 10px var(--accent-red);
+        flex-shrink: 0;
+    }
+
+    .fad-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .fad-label {
+        display: block;
+        font-size: 0.62rem;
+        color: var(--accent-red);
+        letter-spacing: 0.1em;
+    }
+
+    .fad-title {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 6px;
+    }
+
+    .fad-progress {
+        width: 100%;
+        height: 4px;
+        background: #27272f;
+        cursor: pointer;
+    }
+
+    .fad-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent-red);
+    }
+
+    .fad-actions {
+        display: flex;
+        gap: 6px;
+    }
+
+    .fad-btn {
+        width: 32px;
+        height: 32px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        color: #fff;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition-fast);
+    }
+
+        .fad-btn:hover {
+            border-color: var(--accent-red);
+            background: rgba(230, 46, 45, 0.2);
+        }
 }

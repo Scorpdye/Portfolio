@@ -11,64 +11,69 @@
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark"></span>
-        <span class="brand-word">SCORPDYE<span class="brand-dot">.</span></span>
-      </a>
-      <button class="nav-toggle" id="nav-toggle">MENU</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="index.html#lighting-lab">Lighting Slider</a></li>
-        <li><a href="projets.html" class="active">Tous les Projets</a></li>
-        <li><a href="audio.html">Musique</a></li>
-        <li><a href="index.html#profil">Profil</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <section style="padding-top: calc(var(--nav-height) + 56px);">
-    <div class="container">
-      <div class="section-header">
-        <div>
-          <span class="hud-tag">ARCHIVE COMPLÈTE // TECHNICAL &amp; 3D ART</span>
-          <h1 class="section-title">Catalogue <span>Projets</span></h1>
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark"></span>
+                <span class="brand-word">SCORPDYE<span class="brand-dot">.</span></span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle">MENU</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index.html#featured">Sélection</a></li>
+                <li><a href="index.html#vfx-lab">VFX Lab</a></li>
+                <li><a href="index.html#lighting-lab">Lighting Slider</a></li>
+                <li><a href="projets.html">Tous les Projets</a></li>
+                <li><a href="audio.html">Musique</a></li>
+                <li><a href="index.html#profil">Profil</a></li>
+            </ul>
         </div>
-        <p class="section-subtitle">
-          Filtrez mes réalisations par pôle de compétence : optimisation temps réel, shaders/VFX Unity 6, modélisation hard-surface ou personnage stylisé.
-        </p>
-      </div>
+    </nav>
 
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">Tous les projets</button>
-        <button class="filter-btn" data-filter="tech-art">Tech Art &amp; Opti</button>
-        <button class="filter-btn" data-filter="vfx-shader">VFX &amp; Shaders</button>
-        <button class="filter-btn" data-filter="3d-art">3D Hard-Surface &amp; Organique</button>
-      </div>
+    <section style="padding-top: calc(var(--nav-height) + 56px);">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="hud-tag">ARCHIVE COMPLÈTE // TECHNICAL &amp; 3D ART</span>
+                    <h1 class="section-title">Catalogue <span>Projets</span></h1>
+                </div>
+                <p class="section-subtitle">
+                    Filtrez mes réalisations par pôle de compétence : optimisation temps réel, shaders/VFX Unity 6, modélisation hard-surface ou personnage stylisé.
+                </p>
+            </div>
 
-      <div class="projects-grid" id="projects-grid" data-featured-only="false"></div>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">Tous les projets</button>
+                <button class="filter-btn" data-filter="tech-art">Tech Art &amp; Opti</button>
+                <button class="filter-btn" data-filter="vfx-shader">VFX &amp; Shaders</button>
+                <button class="filter-btn" data-filter="3d-art">3D Hard-Surface &amp; Organique</button>
+            </div>
+
+            <div class="projects-grid" id="projects-grid" data-featured-only="false"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-inner">
+            <a href="index.html" class="brand" style="font-size:1.35rem;">
+                <span class="brand-mark"></span>
+                <span class="brand-word">SCORPDYE<span class="brand-dot">.</span></span>
+            </a>
+            <a href="index.html" class="btn btn-outline btn-sm">← Retour à l'accueil</a>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="project-modal">
+        <div class="modal-box">
+            <button class="modal-close" id="modal-close">✕</button>
+            <div id="modal-content"></div>
+        </div>
     </div>
-  </section>
 
-  <footer>
-    <div class="container footer-inner">
-      <a href="index.html" class="brand" style="font-size:1.35rem;">
-        <span class="brand-mark"></span>
-        <span class="brand-word">SCORPDYE<span class="brand-dot">.</span></span>
-      </a>
-      <a href="index.html" class="btn btn-outline btn-sm">← Retour à l'accueil</a>
-    </div>
-  </footer>
-
-  <div class="modal-backdrop" id="project-modal">
-    <div class="modal-box">
-      <button class="modal-close" id="modal-close">✕</button>
-      <div id="modal-content"></div>
-    </div>
-  </div>
-
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/viewer3d.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
