@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=15">
+  <script src="js/traductions.js?v=15"></script>
+  <script src="js/i18n.js?v=15"></script>
 </head>
 <body>
 
@@ -22,10 +24,9 @@
             <button class="nav-toggle" id="nav-toggle">MENU</button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Accueil</a></li>
-                <li><a href="index.html#featured">Sélection</a></li>
+                <li><a href="projets.html">Projets</a></li>
                 <li><a href="index.html#vfx-lab">VFX Lab</a></li>
-                <li><a href="index.html#lighting-lab">Lighting Slider</a></li>
-                <li><a href="projets.html">Tous les Projets</a></li>
+                <li><a href="index.html#lighting-lab">Lighting</a></li>
                 <li><a href="audio.html">Musique</a></li>
                 <li><a href="index.html#profil">Profil</a></li>
             </ul>
@@ -62,34 +63,36 @@
 
                 <div class="hero-actions">
                     <a href="#featured" class="btn btn-primary">Explorer mes travaux</a>
-                    <a href="#lighting-lab" class="btn btn-outline">Tester le Slider Lighting</a>
+                    <a href="#reel" class="btn btn-outline">Voir la démo reel</a>
                 </div>
             </div>
 
-            <!-- INTERACTIVE 3D VIEWER PANEL -->
-            <div class="hero-3d-panel">
-                <div class="viewer-header">
-                    <div class="viewer-status">
-                        <span class="status-dot"></span>
-                        <span>REAL-TIME 3D INSPECTOR</span>
-                    </div>
-                    <div style="display:flex; gap:6px;">
-                        <button class="viewer-btn active" id="btn-model-mech">L'Attrapeur</button>
-                        <button class="viewer-btn" id="btn-model-weapon">Beretta 92X</button>
-                    </div>
+            <!-- MODÈLE / WIREFRAME DE L'ATTRAPEUR -->
+            <div class="hero-3d-panel hero-compare">
+                <div class="hero-compare-stage">
+                    <img src="assets/images/hero-attrapeur-modele.jpg" alt="Modèle 3D de L'Attrapeur" draggable="false">
+                    <img class="is-wire" src="assets/images/hero-attrapeur-wireframe.jpg" alt="Wireframe de L'Attrapeur" draggable="false">
+                    <canvas id="hero-compare-canvas" width="760" height="558"></canvas>
+                    <span class="hero-compare-line"></span>
+                    <input type="range" id="hero-compare-range" min="0" max="100" value="50" aria-label="Comparer le modèle et le wireframe">
                 </div>
-                <div class="viewer-canvas-wrap" id="hero-3d-canvas" title="Cliquer-glisser pour tourner, molette pour zoomer"></div>
-                <div class="viewer-controls">
-                    <span class="mono" style="font-size:0.68rem; color:var(--text-muted);">DRAG: ROTATE | SCROLL: ZOOM</span>
-                    <div style="display:flex; gap:6px;">
-                        <button class="viewer-btn" id="btn-3d-wire">Wireframe</button>
-                        <button class="viewer-btn active" id="btn-3d-rot">Auto-Spin</button>
-                        <button class="viewer-btn" id="btn-3d-reset">Reset</button>
-                    </div>
+                <div class="hero-compare-legend">
+                    <span>Modèle</span>
+                    <strong>L'Attrapeur</strong>
+                    <span>Wireframe</span>
                 </div>
             </div>
         </div>
     </header>
+
+    <!-- DÉMO REEL -->
+    <section id="reel" class="reel">
+        <div class="container">
+            <h2 class="section-title">Démo reel</h2>
+            <p class="reel-text">VFX, shaders, lighting, modélisation et optimisation en 48 secondes.</p>
+            <video controls playsinline preload="none" poster="assets/images/demo-reel-poster.jpg" src="assets/videos/demo-reel.mp4"></video>
+        </div>
+    </section>
 
     <!-- FEATURED PROJECTS -->
     <section id="featured">
@@ -104,11 +107,10 @@
                 </p>
             </div>
 
-            <div class="projects-grid" id="projects-grid" data-featured-only="true"></div>
+            <div class="projects-grid" id="featured-grid"></div>
 
-            <div style="margin-top: 40px; text-align: center;">
-                <a href="projets.html" class="btn btn-primary">Voir le catalogue complet (10 projets) →</a>
-            </div>
+            <h3 class="collection-links-title">Tous mes projets</h3>
+            <div class="collection-links" id="collection-links"></div>
         </div>
     </section>
 
@@ -239,9 +241,14 @@
 
                     <h4 style="font-size:1.1rem; margin-bottom:14px; color:var(--accent-red);">Parcours &amp; Expérience</h4>
                     <div class="timeline-item">
-                        <span class="timeline-date">2025 — 2026 // PROJET EN ÉQUIPE</span>
+                        <span class="timeline-date">EN COURS</span>
+                        <h4 style="font-size:1.05rem;">Jeanne d'Arc</h4>
+                        <p style="font-size:0.88rem; color:var(--text-secondary);">VFX, shaders, ultimes, ambiance et lighting, optimisation graphique et intégration des assets, UI et design des créatures, en lien avec les concepteurs.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-date">2025 — 2026 // PROJET EN ÉQUIPE (ANNULÉ)</span>
                         <h4 style="font-size:1.05rem;">Technical Artist &amp; 3D Real Time Artist — The IVth Law</h4>
-                        <p style="font-size:0.88rem; color:var(--text-secondary);">Création de VFX/Shaders Unity 6 HDRP (World Scan, Air Drop, Nade Electric), lighting complet des zones, modélisation hard-surface (L'Attrapeur) et optimisation FPS (9.8 → 42.8 FPS).</p>
+                        <p style="font-size:0.88rem; color:var(--text-secondary);">Création de VFX/Shaders Unity 6 HDRP (World Scan, Air Drop, Nade Electric), lighting complet des zones, modélisation hard-surface (L'Attrapeur), migration URP vers HDRP et optimisation FPS (9.8 → 100–120 FPS).</p>
                     </div>
                     <div class="timeline-item">
                         <span class="timeline-date">2024 — 2025 // FORMATION &amp; PRODUCTION</span>
@@ -303,11 +310,7 @@
                 </p>
             </div>
 
-            <div class="footer-links-placeholder">
-                <span class="social-slot">[ArtStation — Bientôt]</span>
-                <span class="social-slot">[LinkedIn — Bientôt]</span>
-                <span class="social-slot">[Contact Mail — Bientôt]</span>
-            </div>
+            <div class="footer-contact" data-contact></div>
         </div>
     </footer>
 
@@ -319,10 +322,8 @@
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="js/data.js?v=2"></script>
-    <script src="js/audio.js?v=2"></script>
-    <script src="js/viewer3d.js?v=2"></script>
-    <script src="js/main.js?v=2"></script>
+    <script src="js/data.js?v=15"></script>
+    <script src="js/audio.js?v=15"></script>
+    <script src="js/main.js?v=15"></script>
 </body>
 </html>

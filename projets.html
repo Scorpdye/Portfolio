@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scorpdye — Catalogue Projets &amp; Breakdowns Techniques</title>
+  <title>Scorpdye — Projets</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=15">
+  <script src="js/traductions.js?v=15"></script>
+  <script src="js/i18n.js?v=15"></script>
 </head>
 <body>
 
@@ -20,36 +22,20 @@
             <button class="nav-toggle" id="nav-toggle">MENU</button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Accueil</a></li>
-                <li><a href="index.html#featured">Sélection</a></li>
+                <li><a href="projets.html" class="active">Projets</a></li>
                 <li><a href="index.html#vfx-lab">VFX Lab</a></li>
-                <li><a href="index.html#lighting-lab">Lighting Slider</a></li>
-                <li><a href="projets.html">Tous les Projets</a></li>
+                <li><a href="index.html#lighting-lab">Lighting</a></li>
                 <li><a href="audio.html">Musique</a></li>
                 <li><a href="index.html#profil">Profil</a></li>
             </ul>
         </div>
     </nav>
 
-    <section style="padding-top: calc(var(--nav-height) + 56px);">
+    <section class="projects-page">
         <div class="container">
-            <div class="section-header">
-                <div>
-                    <span class="hud-tag">ARCHIVE COMPLÈTE // TECHNICAL &amp; 3D ART</span>
-                    <h1 class="section-title">Catalogue <span>Projets</span></h1>
-                </div>
-                <p class="section-subtitle">
-                    Filtrez mes réalisations par pôle de compétence : optimisation temps réel, shaders/VFX Unity 6, modélisation hard-surface ou personnage stylisé.
-                </p>
-            </div>
-
-            <div class="filter-bar">
-                <button class="filter-btn active" data-filter="all">Tous les projets</button>
-                <button class="filter-btn" data-filter="tech-art">Tech Art &amp; Opti</button>
-                <button class="filter-btn" data-filter="vfx-shader">VFX &amp; Shaders</button>
-                <button class="filter-btn" data-filter="3d-art">3D Hard-Surface &amp; Organique</button>
-            </div>
-
-            <div class="projects-grid" id="projects-grid" data-featured-only="false"></div>
+            <h1 class="section-title">Projets</h1>
+            <div class="collection-tabs" id="collection-tabs" role="tablist" aria-label="Projets"></div>
+            <div id="collection-panel" role="tabpanel" tabindex="-1"></div>
         </div>
     </section>
 
@@ -59,6 +45,7 @@
                 <span class="brand-mark"></span>
                 <span class="brand-word">SCORPDYE<span class="brand-dot">.</span></span>
             </a>
+            <div class="footer-contact" data-contact></div>
             <a href="index.html" class="btn btn-outline btn-sm">← Retour à l'accueil</a>
         </div>
     </footer>
@@ -70,10 +57,8 @@
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="js/data.js?v=2"></script>
-    <script src="js/audio.js?v=2"></script>
-    <script src="js/viewer3d.js?v=2"></script>
-    <script src="js/main.js?v=2"></script>
+    <script src="js/data.js?v=15"></script>
+    <script src="js/audio.js?v=15"></script>
+    <script src="js/main.js?v=15"></script>
 </body>
 </html>
